@@ -132,6 +132,24 @@ details[open] .reading-time::before{content:"–"}
 .q-display{min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:700 clamp(1.5rem,3.6vw,2.3rem)/1.15 var(--head);letter-spacing:-.03em;border-top:1.5px dotted var(--navy);padding-top:34px}
 .q-number-tag{background:var(--navy);color:var(--bg);border-radius:99px;padding:4px 14px;font:500 .85rem var(--body);letter-spacing:0}
 .q-placeholder{color:var(--muted);font:400 1.05rem var(--body);letter-spacing:0}
+/* experience */
+.xp-list{display:flex;flex-direction:column;gap:12px}
+.xp{background:var(--card);border:1.5px solid var(--navy);border-radius:24px;padding:26px 30px;transition:transform .3s,background .3s}
+.xp:hover{transform:translateY(-3px);background:#fff}
+.xp-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;color:var(--muted);font-size:.92rem}
+.live{background:var(--navy);color:var(--bg)}
+.xp h3{font:500 1.55rem/1.15 var(--head);letter-spacing:-.03em}
+.xp-org{color:var(--muted);margin:4px 0 12px}
+.xp ul{padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.xp li::marker{color:var(--navy)}
+.xp a{border-bottom:1.5px solid var(--blue)}
+.xp-more{max-width:900px;margin:26px 0 0;color:var(--muted);text-align:center}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.skills .tile{padding:24px}
+.skills h3{font:500 1.15rem var(--head);margin-bottom:8px}
+.skills p{color:var(--muted)}
+.go{display:flex;justify-content:space-between;align-items:center;padding:26px 30px;font:500 1.4rem var(--head);letter-spacing:-.02em}
+@media(max-width:860px){.skills{grid-template-columns:1fr}.xp{padding:22px 20px}}
 /* posts */
 .top-nav{max-width:760px;margin:28px auto 0;padding:0 20px}
 .top-nav a{display:inline-block;background:var(--card);border:1.5px solid var(--navy);border-radius:99px;padding:8px 18px;font-weight:500}
