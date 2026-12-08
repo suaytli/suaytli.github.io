@@ -7,7 +7,8 @@ a{color:inherit;text-decoration:none}
 .wrap{max-width:1180px;margin:0 auto;padding:24px 20px 140px}
 .g{display:grid;gap:14px;margin-bottom:14px}
 .hero-row{grid-template-columns:1.55fr 1fr}
-.stats{grid-template-columns:repeat(4,1fr)}
+.stats{grid-template-columns:1fr 1.3fr}
+.music{grid-template-columns:1fr 1fr}
 .tile,.asm-header,.q-machine,.blog-post,.writing-item,.glossary-item{background:var(--card);border:1.5px solid var(--navy);border-radius:var(--r)}
 .tile{position:relative;padding:28px;overflow:hidden;isolation:isolate;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .tile::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(140,180,255,.32),transparent 60%)}
@@ -15,6 +16,11 @@ a{color:inherit;text-decoration:none}
 a.tile:hover{transform:translateY(-4px)}
 .hero-row .tile,.stats .tile,.asm-header,.blog-post{animation:in .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*90ms)}
 @keyframes in{from{opacity:0;transform:translateY(18px) scale(.98)}}
+.sp{padding:0;min-height:152px;background:var(--navy)}
+.sp iframe{display:block;width:100%;height:152px;border:0}
+.soc{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.soc a{padding:10px 18px;border-radius:99px;background:var(--card2);border:1.5px solid var(--navy);font-weight:500;font-size:.95rem;transition:transform .2s,background .2s}
+.soc a:hover{transform:translateY(-2px);background:var(--blue)}
 /* home */
 .hero{padding:34px;display:flex;flex-direction:column}
 .who{display:flex;align-items:center;gap:14px;margin-bottom:56px}
@@ -137,8 +143,8 @@ details[open] .reading-time::before{content:"–"}
 .post-content p{font:1.12rem/1.8 Georgia,serif;margin-bottom:22px}
 .spotify-embed{width:100%;margin-bottom:28px}
 @media(max-width:860px){
-.hero-row,.about-row,.three{grid-template-columns:1fr}
-.stats{grid-template-columns:1fr 1fr}
+.hero-row,.about-row,.three,.stats,.music{grid-template-columns:1fr}
+.hero{padding:26px 22px}.stats .tile{min-height:170px}.bot{flex-wrap:wrap}.now{font-size:1.35rem}
 .cols,.meta{grid-template-columns:1fr}
 .who{flex-wrap:wrap;margin-bottom:34px}.chip{margin-left:0}
 .photo{min-height:300px}.belt{flex-direction:column;align-items:flex-start;gap:12px}.track{width:100%}
