@@ -121,7 +121,7 @@ details[open] .reading-time::before{content:"–"}
 .glossary-definition{padding:6px 26px 24px;border-top:1.5px dotted var(--navy);font:1.05rem/1.7 Georgia,serif;padding-top:18px}
 .glossary-definition p{margin-bottom:10px}
 .glossary-definition ul,.glossary-definition ol{padding-left:22px;margin-bottom:10px}
-.cyan-tag{background:var(--blue);padding:2px 10px;border-radius:99px;font:500 .85rem var(--body)}
+.cyan-tag{display:inline-block;white-space:nowrap;background:var(--blue);padding:2px 10px;border-radius:99px;font:500 .85rem var(--body)}
 .q-machine{padding:36px 28px}
 .q-controls{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:30px}
 .q-input{font:700 1.1rem var(--head);color:var(--navy);background:transparent;border:1.5px dashed var(--navy);border-radius:99px;padding:12px 18px;width:130px;text-align:center}
