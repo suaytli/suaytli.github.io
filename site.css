@@ -167,7 +167,7 @@ details[open] .reading-time::before{content:"–"}
 .who{flex-wrap:wrap;margin-bottom:34px}.chip{margin-left:0}
 .photo{min-height:300px}.belt{flex-direction:column;align-items:flex-start;gap:12px}.track{width:100%}
 .statement{padding:30px 24px}.sec{padding-top:60px}
-.dock a{width:44px;height:44px}
+.dock{gap:3px;padding:6px}.dock a{width:40px;height:40px}
 .blog-post{padding:28px 22px}.asm-header{padding:26px 22px}
 .writing-item{flex-wrap:wrap;gap:8px}
 }
