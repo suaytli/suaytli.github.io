@@ -52,20 +52,4 @@ if($$('[data-count]').length){var io=new IntersectionObserver(function(es){es.fo
 var run=$('.run');if(run)run.innerHTML+=run.innerHTML;
 /* cursor glow */
 $$('.tile').forEach(function(t){t.addEventListener('pointermove',function(e){var r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')})});
-/* ink page transition */
-if(!reduce){
-  document.addEventListener('click',function(e){
-    var a=e.target.closest&&e.target.closest('a[href]');
-    if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-    if((a.target&&a.target!=='_self')||a.hasAttribute('download'))return;
-    var u=new URL(a.href,location.href);
-    if(u.origin!==location.origin||(u.pathname===location.pathname&&u.search===location.search))return;
-    e.preventDefault();
-    var d=document.createElement('div');d.className='ink-out';
-    d.style.setProperty('--x',(e.clientX||innerWidth/2)+'px');d.style.setProperty('--y',(e.clientY||innerHeight/2)+'px');
-    document.body.appendChild(d);
-    setTimeout(function(){location.href=a.href},650);
-  });
-  addEventListener('pageshow',function(e){if(e.persisted){var o=$('.ink-out');if(o)o.remove()}});
-}
 })();
