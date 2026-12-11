@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
-<link href="/site.css?v=3" rel="stylesheet">
+<link href="/site.css?v=6" rel="stylesheet">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NCJQ44WMD5"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-NCJQ44WMD5');</script>
 </head>
@@ -34,10 +34,10 @@
 </section>
 
 <section class="g stats">
-  <div class="tile" style="--i:2">
+  <div class="tile clk" id="clk" role="button" tabindex="0" aria-label="Switch between Ankara and Taipei time" style="--i:2">
     <div class="top"><span>Local time</span><span id="daylight">Daylight</span></div>
     <svg class="arc" viewBox="0 0 200 70" aria-hidden="true"><path d="M0 62 Q100 -14 200 62" fill="none" stroke="currentColor" stroke-opacity=".35"/><path d="M0 62H200" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="2 6"/><circle id="sun" r="6" cx="100" cy="24" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-    <div class="bot"><strong id="clock">--:--</strong><span>Ankara</span></div>
+    <div class="bot"><strong id="clock">--:--</strong><span id="city">Ankara ↻</span></div>
   </div>
   <div class="tile cream" style="--i:4">
     <div class="top"><span>Currently</span></div>
@@ -119,7 +119,7 @@
 <footer> Feel free to disturb me! // <a href="mailto:suaytosyali@gmail.com">suaytosyali@gmail.com</a></footer>
 </main>
 
-<script src="/site.js?v=2"></script>
+<script src="/site.js?v=4"></script>
 
 </body>
 </html>

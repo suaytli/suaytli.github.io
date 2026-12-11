@@ -172,3 +172,14 @@ details[open] .reading-time::before{content:"–"}
 .writing-item{flex-wrap:wrap;gap:8px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* ink page transition + clock tile */
+@property --r{syntax:"<length>";inherits:false;initial-value:0px}
+body::after{content:"";position:fixed;inset:0;z-index:999;pointer-events:none;background:#191265;-webkit-mask-image:radial-gradient(circle at 50% 100%,transparent var(--r),#000 calc(var(--r) + 140px));mask-image:radial-gradient(circle at 50% 100%,transparent var(--r),#000 calc(var(--r) + 140px));animation:inkout .95s cubic-bezier(.55,0,.25,1) both}
+@keyframes inkout{from{--r:0px}to{--r:175vmax}}
+.ink-out{position:fixed;inset:0;z-index:999;pointer-events:none;background:#191265;--x:50%;--y:50%;-webkit-mask-image:radial-gradient(circle at var(--x) var(--y),#000 var(--r),transparent calc(var(--r) + 140px));mask-image:radial-gradient(circle at var(--x) var(--y),#000 var(--r),transparent calc(var(--r) + 140px));animation:inkin .7s cubic-bezier(.5,0,.3,1) both}
+@keyframes inkin{from{--r:0px}to{--r:175vmax}}
+.clk{cursor:pointer;user-select:none;-webkit-user-select:none}
+.clk:active{transform:scale(.985)}
+#clock.flip{display:inline-block;animation:flip .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes flip{from{opacity:0;transform:translateY(.3em)}}
+@media(prefers-reduced-motion:reduce){body::after,.ink-out{display:none}}
