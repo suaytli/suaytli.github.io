@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random Questions - Suay</title>
+  
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet"><link href="/site.css?v=6" rel="stylesheet">
+
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NCJQ44WMD5"></script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-NCJQ44WMD5');
+</script>
+<style>
+.scene{display:flex;flex-direction:column;align-items:center;padding:4px 0 90px}
+.scene .q-controls{margin-bottom:18px}
+.stage{display:none;position:relative;z-index:4;width:min(320px,78vw);aspect-ratio:3/4}
+.scene.on .stage{display:block}
+.hint{color:var(--muted);text-align:center;margin:0 0 30px;max-width:26em}.hint:empty{display:none}
+.card,.ghost{position:absolute;inset:0;border:2.5px solid var(--navy);border-radius:24px}
+.ghost{background:var(--c);transform:translate(var(--gx),var(--gy)) rotate(var(--gr))}
+.card{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:22px 24px;color:var(--navy);transform:rotate(var(--tilt,0deg));box-shadow:-7px 11px 0 rgba(25,18,101,.13);overflow:hidden}
+.card p{font-family:var(--head);font-weight:700;line-height:1.08;letter-spacing:-.035em;margin:0}
+.tagn{font:500 .85rem var(--body);border:1.5px solid var(--navy);border-radius:99px;padding:3px 12px;background:rgba(255,255,255,.45)}
+.fan{position:relative;z-index:3;width:min(330px,80vw);height:190px;margin-top:20px;border:0;background:none;padding:0;cursor:pointer}
+.fan i{position:absolute;left:50%;bottom:-48px;width:176px;height:228px;margin-left:-88px;background:var(--c);border:2.5px solid var(--navy);border-radius:22px;transform-origin:50% 100%;transform:translateX(var(--x)) rotate(var(--r));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.fan:hover i,.fan:focus-visible i{transform:translateX(calc(var(--x)*1.18)) rotate(calc(var(--r)*1.2))}
+.fan i b{display:block;margin:20px 0 0 18px;font:700 1.7rem var(--head);letter-spacing:-.03em;color:var(--navy)}
+.scene.on .fan{margin-top:-80px}
+.count{display:flex;align-items:center;gap:7px;margin-top:64px;color:var(--muted);font-size:.92rem}
+.count svg{width:16px;height:16px}
+</style>
+</head>
+<body>
+
+  <div class="asm-container">
+
+    <div class="asm-header">
+      <h1 class="asm-title"><span class="asm-quote">“</span><span id="page-title">Questions</span><span class="asm-quote">”</span></h1>
+    </div>
+
+    <p class="asm-intro" id="set-intro"></p>
+
+    <div class="scene">
+      <div class="q-controls">
+        <input type="number" id="q-number" class="q-input" min="1" placeholder="#">
+        <button id="q-pull" class="q-btn">PULL</button>
+        <button id="q-random" class="q-btn random-btn">RANDOM</button>
+      </div>
+
+      <p class="hint" id="hint"></p>
+
+      <div class="stage" id="stage" aria-live="polite"></div>
+
+      <button class="fan" id="fan" aria-label="Draw a random card">
+        <i style="--c:#F2A2C4;--r:21deg;--x:70px"></i>
+        <i style="--c:#7CC9D3;--r:14deg;--x:50px"></i>
+        <i style="--c:#EE8B4B;--r:8deg;--x:30px"></i>
+        <i style="--c:#8CC65A;--r:2deg;--x:10px"></i>
+        <i style="--c:#62A5EE;--r:-6deg;--x:-30px"><b>Draw</b></i>
+      </button>
+      <div class="count"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg><span id="count"></span></div>
+    </div>
+
+  </div>
+
+  <script src="/questions-data.js?v=2"></script>
+  <script>
+    const N = questions.length;
+    const COL = ['#EFD24F', '#62A5EE', '#8CC65A', '#EE8B4B', '#7CC9D3', '#F2A2C4'];
+    const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    const stage = document.getElementById('stage');
+    const numInput = document.getElementById('q-number');
+    let hist = [], last = -1;
+
+    document.getElementById('page-title').textContent = N + ' Questions';
+    document.getElementById('set-intro').textContent = 'A deck of ' + N + ' questions for getting past the usual small talk. Pull a number, tap the deck, or let the machine decide whenever the conversation hits a dead end.';
+    document.getElementById('count').textContent = N + ' cards';
+    numInput.max = N;
+    numInput.placeholder = '# 1-' + N;
+
+    const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const size = l => l < 60 ? '2rem' : l < 110 ? '1.6rem' : l < 190 ? '1.3rem' : '1.05rem';
+    const scene = document.querySelector('.scene'), hint = document.getElementById('hint');
+    const say = m => { hint.textContent = m; };
+
+    function show(i) {
+      scene.classList.add('on');
+      say('');
+      const prev = stage.querySelector('.card');
+      if (prev) hist = [prev.dataset.c].concat(hist).slice(0, 3);
+      const c = COL[i % 6], tilt = (Math.random() * 8 - 4).toFixed(1);
+      stage.innerHTML = '';
+      for (let k = hist.length - 1; k >= 0; k--) {
+        const g = document.createElement('div');
+        g.className = 'ghost';
+        g.style.cssText = '--c:' + hist[k] + ';--gx:' + [-14, 16, -8][k] + 'px;--gy:' + [8, 12, 16][k] + 'px;--gr:' + [-6, 5, -9][k] + 'deg';
+        stage.appendChild(g);
+      }
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.dataset.c = c;
+      card.style.cssText = '--tilt:' + tilt + 'deg;background:' + c;
+      card.innerHTML = '<span class="tagn">#' + (i + 1) + ' / ' + N + '</span><p style="font-size:' + size(questions[i].length) + '">' + esc(questions[i]) + '</p>';
+      stage.appendChild(card);
+      numInput.value = i + 1;
+      last = i;
+      if (!reduce && card.animate) card.animate(
+        [{ transform: 'translateY(260px) rotate(' + tilt * 3 + 'deg) scale(.8)', opacity: 0 }, { transform: 'rotate(' + tilt + 'deg)', opacity: 1 }],
+        { duration: 420, easing: 'cubic-bezier(.2,.9,.3,1.15)' });
+    }
+
+    function draw() {
+      let i;
+      do { i = Math.floor(Math.random() * N); } while (N > 1 && i === last);
+      show(i);
+    }
+
+    function pull() {
+      const i = parseInt(numInput.value, 10) - 1;
+      if (i >= 0 && i < N) show(i);
+      else say('Please enter a number between 1 and ' + N + '.');
+    }
+
+    document.getElementById('q-pull').addEventListener('click', pull);
+    numInput.addEventListener('keydown', e => { if (e.key === 'Enter') pull(); });
+    document.getElementById('q-random').addEventListener('click', draw);
+    document.getElementById('fan').addEventListener('click', draw);
+    say('Tap the deck, pick a number, or hit random.');
+  </script>
+
+<script src="/site.js?v=4"></script>
+</body>
+</html>
