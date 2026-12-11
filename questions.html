@@ -6,7 +6,7 @@
   <title>Random Questions - Suay</title>
   
   <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet"><link href="/site.css?v=1" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet"><link href="/site.css?v=6" rel="stylesheet">
 
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NCJQ44WMD5"></script>
@@ -21,169 +21,56 @@
 <body>
 
   <div class="asm-container">
-    
-    <div class="asm-nav">
-      <div>
-        <a href="index.html" class="cyan-tag">Home</a> <span class="blue-text">> Random Questions</span>
-      </div>
-    </div>
 
     <div class="asm-header">
-      <h1 class="asm-title"><span class="asm-quote">"</span><span id="page-title">Random Questions</span><span class="asm-quote">"</span></h1>
+      <h1 class="asm-title"><span class="asm-quote">“</span><span id="page-title">Questions</span><span class="asm-quote">”</span></h1>
     </div>
 
-    <!-- SET TOGGLE -->
-    <div class="tag-filter-bar">
-      <button id="set-321" class="tag-filter-btn active" data-set="321">321 Questions</button>
-      <button id="set-ice" class="tag-filter-btn" data-set="ice">300 Icebreakers</button>
-    </div>
-
-    <p class="asm-intro" id="set-intro">
-      This is an archive of 321 questions my friends and I put together to bypass the usual small talk. Pull a number or let the machine decide whenever the conversation hits a dead end.
-    </p>
-
-    <!-- THEME FILTER (icebreaker set only) -->
-    <div class="tag-filter-bar" id="theme-filter-bar" style="display: none;">
-      <button class="tag-filter-btn active" data-theme="all">All Themes</button>
-      <span class="tag-filter-count" id="theme-filter-count"></span>
-    </div>
+    <p class="asm-intro" id="set-intro"></p>
 
     <!-- THE QUESTION MACHINE -->
     <div class="q-machine">
-      
       <div class="q-controls">
-        <input type="number" id="q-number" class="q-input" min="1" max="321" placeholder="# 1-321">
+        <input type="number" id="q-number" class="q-input" min="1" placeholder="#">
         <button id="q-pull" class="q-btn">PULL</button>
         <button id="q-random" class="q-btn random-btn">RANDOM</button>
       </div>
-
       <div id="q-display" class="q-display">
         <span class="q-placeholder">Awaiting input...</span>
       </div>
-
     </div>
 
   </div>
 
-<!-- THE JAVASCRIPT ENGINE -->
-  <script src="/questions-data.js?v=1"></script>
+  <script src="/questions-data.js?v=2"></script>
   <script>
-    // --- STATE ---
-    let activeSet = '321';       // '321' or 'ice'
-    let activeTheme = 'all';     // used only when activeSet === 'ice'
-
-    // --- DOM REFS ---
+    const N = questions.length;
     const display = document.getElementById('q-display');
     const numInput = document.getElementById('q-number');
-    const pullBtn = document.getElementById('q-pull');
-    const randomBtn = document.getElementById('q-random');
-    const pageTitle = document.getElementById('page-title');
-    const setIntro = document.getElementById('set-intro');
-    const set321Btn = document.getElementById('set-321');
-    const setIceBtn = document.getElementById('set-ice');
-    const themeFilterBar = document.getElementById('theme-filter-bar');
-    const themeFilterCount = document.getElementById('theme-filter-count');
 
-    const intros = {
-      '321': "This is an archive of 321 questions my friends and I put together to bypass the usual small talk. Pull a number or let the machine decide whenever the conversation hits a dead end.",
-      'ice': "A second set, less philosophy and more small details: habits, turning points, places and the things people quietly change their minds about. Pull a number or let the machine decide."
-    };
+    document.getElementById('page-title').textContent = N + ' Questions';
+    document.getElementById('set-intro').textContent = 'A deck of ' + N + ' questions for getting past the usual small talk. Pull a number or let the machine decide whenever the conversation hits a dead end.';
+    numInput.max = N;
+    numInput.placeholder = '# 1-' + N;
 
-    // Build theme filter buttons dynamically from the icebreaker set
-    const themeSet = [...new Set(icebreakers.map(q => q.theme))];
-    themeSet.forEach(theme => {
-      const btn = document.createElement('button');
-      btn.className = 'tag-filter-btn';
-      btn.dataset.theme = theme;
-      btn.textContent = theme;
-      btn.addEventListener('click', () => {
-        activeTheme = theme;
-        document.querySelectorAll('#theme-filter-bar .tag-filter-btn').forEach(b => {
-          b.classList.toggle('active', b.dataset.theme === theme);
-        });
-        updateThemeCount();
-        resetDisplay();
-      });
-      themeFilterBar.appendChild(btn);
-    });
+    function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
-    document.querySelector('#theme-filter-bar [data-theme="all"]').addEventListener('click', () => {
-      activeTheme = 'all';
-      document.querySelectorAll('#theme-filter-bar .tag-filter-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.theme === 'all');
-      });
-      updateThemeCount();
-      resetDisplay();
-    });
-
-    function currentPool() {
-      if (activeSet === '321') return questions.map((text, i) => ({ text, num: i + 1 }));
-      const filtered = activeTheme === 'all' ? icebreakers : icebreakers.filter(q => q.theme === activeTheme);
-      return filtered.map((q, i) => ({ text: q.text, num: i + 1 }));
+    function show(i) {
+      numInput.value = i + 1;
+      display.innerHTML = '<span class="q-number-tag">Question #' + (i + 1) + '</span><br><br>' + esc(questions[i]);
     }
 
-    function updateThemeCount() {
-      const pool = currentPool();
-      themeFilterCount.textContent = activeTheme === 'all'
-        ? `${icebreakers.length} questions`
-        : `${pool.length} / ${icebreakers.length} questions`;
+    function pull() {
+      const i = parseInt(numInput.value, 10) - 1;
+      if (i >= 0 && i < N) show(i);
+      else display.innerHTML = '<span class="q-placeholder">Error: Please enter a valid number between 1 and ' + N + '.</span>';
     }
 
-    function resetDisplay() {
-      numInput.value = '';
-      const pool = currentPool();
-      numInput.max = pool.length;
-      numInput.placeholder = `# 1-${pool.length}`;
-      display.innerHTML = `<span class="q-placeholder">Awaiting input...</span>`;
-    }
-
-    function switchSet(set) {
-      activeSet = set;
-      activeTheme = 'all';
-
-      pageTitle.textContent = set === '321' ? '321 Questions' : '300 Icebreakers';
-      setIntro.textContent = intros[set];
-      set321Btn.classList.toggle('active', set === '321');
-      setIceBtn.classList.toggle('active', set === 'ice');
-      themeFilterBar.style.display = set === 'ice' ? 'flex' : 'none';
-
-      if (set === 'ice') {
-        document.querySelectorAll('#theme-filter-bar .tag-filter-btn').forEach(b => {
-          b.classList.toggle('active', b.dataset.theme === 'all');
-        });
-        updateThemeCount();
-      }
-
-      resetDisplay();
-    }
-
-    set321Btn.addEventListener('click', () => switchSet('321'));
-    setIceBtn.addEventListener('click', () => switchSet('ice'));
-
-    pullBtn.addEventListener('click', () => {
-      const pool = currentPool();
-      const index = parseInt(numInput.value) - 1;
-
-      if (index >= 0 && index < pool.length) {
-        display.innerHTML = `<span class="q-number-tag">Question #${pool[index].num}</span><br><br>${pool[index].text}`;
-      } else {
-        display.innerHTML = `<span class="q-placeholder">Error: Please enter a valid number between 1 and ${pool.length}.</span>`;
-      }
-    });
-
-    randomBtn.addEventListener('click', () => {
-      const pool = currentPool();
-      const randomIndex = Math.floor(Math.random() * pool.length);
-
-      numInput.value = pool[randomIndex].num;
-
-      display.innerHTML = `<span class="q-number-tag">Question #${pool[randomIndex].num}</span><br><br>${pool[randomIndex].text}`;
-    });
-
-    // init
-    resetDisplay();
+    document.getElementById('q-pull').addEventListener('click', pull);
+    numInput.addEventListener('keydown', e => { if (e.key === 'Enter') pull(); });
+    document.getElementById('q-random').addEventListener('click', () => show(Math.floor(Math.random() * N)));
   </script>
 
-<script src="/site.js?v=1"></script>
+<script src="/site.js?v=4"></script>
 </body>
 </html>
