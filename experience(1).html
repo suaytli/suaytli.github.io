@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experience - Suay</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet"><link href="/site.css?v=6" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NCJQ44WMD5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-NCJQ44WMD5');</script>
+<style>
+.cvrow{margin:0 6px 26px}
+.line{position:relative;margin-left:4px}
+.stn{position:relative;padding-left:86px;margin-bottom:16px}
+.stn:not(:last-child)::before{content:"";position:absolute;left:30px;margin-left:-5px;width:10px;top:38px;bottom:-54px;background:var(--navy)}
+.dot{position:absolute;z-index:1;left:30px;top:10px;width:56px;height:56px;margin-left:-28px;border-radius:50%;background:var(--card);border:4px solid var(--navy);color:var(--navy);display:grid;place-items:center;transition:background .2s,color .2s}
+.dot svg{width:22px;height:22px}
+.stn.now .dot{background:var(--blue)}
+.stn.open .dot{background:var(--navy);color:var(--bg)}
+.sc{background:var(--card);border:1.5px solid var(--navy);border-radius:22px;padding:18px 22px;transition:background .25s}
+.sc:hover{background:#fff}
+.sh{position:relative;display:block;width:100%;padding:0 34px 0 0;text-align:left;background:none;border:0;font:inherit;color:inherit;cursor:pointer}
+.sh span{display:block}
+.sh .meta1{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.sh .writing-date{display:inline-block}
+.sh .dt{color:var(--muted);font-size:.88rem}
+.sh .tt{font:500 1.35rem/1.15 var(--head);letter-spacing:-.025em}
+.sh .org{color:var(--muted);margin-top:3px}
+.sh .pm{position:absolute;right:0;top:0;font:500 1.6rem/1 var(--head)}
+.sh .pm::before{content:"+"}
+.stn.open .pm::before{content:"–"}
+.sx{display:none;margin-top:14px;padding-top:14px;border-top:1.5px dotted var(--navy)}
+.stn.open .sx{display:block}
+.sx p+p{margin-top:10px}
+.mempty{color:var(--muted)}
+#cms{position:fixed;left:14px;top:14px;bottom:90px;width:min(350px,calc(100vw - 28px));z-index:40;overflow:auto;background:var(--card);color:var(--navy);border:1.5px solid var(--navy);border-radius:24px;padding:16px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#cms.min{bottom:auto;width:auto;padding:8px 14px}#cms.min>:not(.ch){display:none}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:14px;font:500 1.15rem var(--head)}
+#cms button{font:500 .88rem var(--body);color:var(--navy);background:var(--card2);border:1.5px solid var(--navy);border-radius:99px;padding:6px 13px;cursor:pointer}
+#cms button:hover{background:var(--blue)}
+.hint{font-size:.85rem;color:var(--muted);margin:8px 0 12px}.cb{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.cm{background:#fff;border:1.5px solid var(--navy);border-radius:18px;padding:12px;margin-bottom:10px}
+.cr{display:flex;justify-content:space-between;align-items:center;font-weight:500}.cr div{display:flex;gap:4px}
+.ci{width:100%;font:inherit;font-size:.92rem;padding:8px 12px;margin-top:7px;border:1.5px solid rgba(25,18,101,.3);border-radius:12px;background:var(--card);color:var(--navy)}
+#msg{font-size:.85rem;margin-left:4px;align-self:center}
+@media(max-width:600px){.stn{padding-left:70px}.dot{left:24px;width:48px;height:48px;margin-left:-24px}.stn:not(:last-child)::before{left:24px;top:34px}.sc{padding:16px 18px}.sh .tt{font-size:1.2rem}}
+</style>
+</head>
+<body>
+<div class="asm-container">
+  <div class="asm-header"><h1 class="asm-title"><span class="asm-quote">“</span>Experience<span class="asm-quote">”</span></h1></div>
+  <p class="cvrow"><a class="cyan-tag" href="https://drive.google.com/file/d/1ZpUtgvOLYTpquDlxVteClKZkFHswoKdf/view?usp=drive_link" target="_blank" rel="noopener">One-page CV ↗</a></p>
+  <section class="line" id="line" aria-label="Career line"></section>
+</div>
+<script src="/career-data.js?v=2"></script>
+<script src="/career.js?v=2"></script>
+<script src="/site.js?v=4"></script>
+</body>
+</html>
