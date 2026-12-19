@@ -8,11 +8,55 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet"><link href="/site.css?v=4" rel="stylesheet">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NCJQ44WMD5"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-NCJQ44WMD5');</script>
+<style>
+.metro{margin:6px 0 34px}
+.mctl{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px;color:var(--muted);font-size:.9rem}
+.mctl button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--navy);background:var(--card);color:var(--navy);font:500 1.3rem/1 var(--head);cursor:pointer;transition:background .2s}
+.mctl button:hover{background:var(--blue)}
+.mscroll{overflow-x:auto;overscroll-behavior-x:contain;cursor:grab;scrollbar-width:thin;scrollbar-color:var(--navy) transparent;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.mscroll.grab{cursor:grabbing;user-select:none;-webkit-user-select:none}
+.mtrack{position:relative;display:flex;width:max-content;height:290px;padding:0 90px}
+.mtrack::before{content:"";position:absolute;left:0;right:0;top:50%;height:9px;margin-top:-4.5px;background:var(--navy);border-radius:99px}
+.st{position:relative;flex:0 0 176px;height:100%}
+.dot{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;padding:0;border-radius:50%;background:var(--card);border:4px solid var(--navy);color:var(--navy);display:grid;place-items:center;cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.dot svg{width:22px;height:22px}
+.dot:hover{transform:scale(1.1);background:var(--blue)}
+.st.now .dot{background:var(--blue)}
+.st.on .dot{background:var(--navy);color:var(--bg);transform:scale(1.18)}
+.lab{position:absolute;left:50%;width:164px;margin-left:-82px;text-align:center;pointer-events:none}
+.st:nth-child(odd) .lab{bottom:calc(50% + 46px)}
+.st:nth-child(even) .lab{top:calc(50% + 46px)}
+.lab b{display:block;font:500 .98rem/1.2 var(--head);letter-spacing:-.01em}
+.lab i{display:block;margin-top:3px;font-style:normal;font-size:.8rem;color:var(--muted)}
+.st.on .lab b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--blue)}
+.mdetail{background:var(--card);border:1.5px solid var(--navy);border-radius:24px;padding:24px 28px;margin-top:6px}
+.dh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.dt{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-size:.9rem}.dt svg{width:17px;height:17px}
+.mdetail h3{font:500 1.55rem/1.15 var(--head);letter-spacing:-.03em}
+.mdetail p:not(.xp-org){margin-top:10px}.mempty{color:var(--muted)}
+#cms{position:fixed;left:14px;top:14px;bottom:90px;width:min(350px,calc(100vw - 28px));z-index:40;overflow:auto;background:var(--card);color:var(--navy);border:1.5px solid var(--navy);border-radius:24px;padding:16px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#cms.min{bottom:auto;width:auto;padding:8px 14px}#cms.min>:not(.ch){display:none}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:14px;font:500 1.15rem var(--head)}
+#cms button{font:500 .88rem var(--body);color:var(--navy);background:var(--card2);border:1.5px solid var(--navy);border-radius:99px;padding:6px 13px;cursor:pointer}
+#cms button:hover{background:var(--blue)}
+.hint{font-size:.85rem;color:var(--muted);margin:8px 0 12px}.cb{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.cm{background:#fff;border:1.5px solid var(--navy);border-radius:18px;padding:12px;margin-bottom:10px}
+.cr{display:flex;justify-content:space-between;align-items:center;font-weight:500}.cr div{display:flex;gap:4px}
+.ci{width:100%;font:inherit;font-size:.92rem;padding:8px 12px;margin-top:7px;border:1.5px solid rgba(25,18,101,.3);border-radius:12px;background:var(--card);color:var(--navy)}
+#msg{font-size:.85rem;margin-left:4px;align-self:center}
+@media(max-width:860px){.mdetail{padding:20px}}
+</style>
 </head>
 <body>
 <div class="asm-container">
   <div class="asm-header"><h1 class="asm-title"><span class="asm-quote">“</span>Experience<span class="asm-quote">”</span></h1></div>
   <p class="asm-intro">The long version of my CV, newest first. Filter by kind of work, or grab the one-page version <a class="cyan-tag" href="https://drive.google.com/file/d/1ZpUtgvOLYTpquDlxVteClKZkFHswoKdf/view?usp=drive_link" target="_blank" rel="noopener">CV ↗</a></p>
+
+  <section class="metro" aria-label="Career map">
+    <div class="mctl"><button id="mprev" aria-label="Previous station">‹</button><span>My line so far. Drag or swipe sideways, tap a station.</span><button id="mnext" aria-label="Next station">›</button></div>
+    <div class="mscroll" id="mscroll"><div class="mtrack" id="mtrack"></div></div>
+    <article class="mdetail" id="mdetail"></article>
+  </section>
 
   <div class="tag-filter-bar" id="bar">
     <button class="tag-filter-btn active" data-f="all">All</button>
@@ -112,6 +156,8 @@
 function show(f){var k=0;xs.forEach(function(x){var ok=f==='all'||x.dataset.t.split(' ').indexOf(f)>-1;x.style.display=ok?'':'none';if(ok)k++});n.textContent=k+' of '+xs.length}
 b.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;[].forEach.call(b.querySelectorAll('button'),function(x){x.classList.toggle('active',x===t)});show(t.dataset.f)});show('all')})();
 </script>
-<script src="/site.js?v=2"></script>
+<script src="/career-data.js?v=1"></script>
+<script src="/career.js?v=1"></script>
+<script src="/site.js?v=4"></script>
 </body>
 </html>
