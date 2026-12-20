@@ -172,17 +172,8 @@ details[open] .reading-time::before{content:"–"}
 .writing-item{flex-wrap:wrap;gap:8px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-/* tide page transition + clock tile */
-body::after,.tide{content:"";position:fixed;left:0;right:0;top:-59px;bottom:0;z-index:999;pointer-events:none;
-background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60V34C75 8 150 8 225 34S375 60 450 34 525 8 600 34V60Z' fill='rgba(25,18,101,.4)'/%3E%3C/svg%3E") 0 0/300px 60px repeat-x,linear-gradient(rgba(25,18,101,.4),rgba(25,18,101,.4)) 0 59px/100% 100% no-repeat;
--webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);filter:drop-shadow(0 -2px 0 rgba(239,230,222,.75))}
-body::after{animation:tideout .7s cubic-bezier(.5,0,.3,1) both,drift .7s linear both}
-.tide{animation:tidein .42s cubic-bezier(.4,0,.2,1) both,drift .42s linear both}
-@keyframes tideout{to{transform:translateY(112vh)}}
-@keyframes tidein{from{transform:translateY(112vh)}to{transform:none}}
-@keyframes drift{from{background-position:0 0,0 59px}to{background-position:-150px 0,0 59px}}
+/* clock tile */
 .clk{cursor:pointer;user-select:none;-webkit-user-select:none}
 .clk:active{transform:scale(.985)}
 #clock.flip{display:inline-block;animation:flip .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes flip{from{opacity:0;transform:translateY(.3em)}}
-@media(prefers-reduced-motion:reduce){body::after,.tide{display:none}}

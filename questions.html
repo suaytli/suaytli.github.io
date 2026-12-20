@@ -18,18 +18,20 @@
   gtag('config', 'G-NCJQ44WMD5');
 </script>
 <style>
-.scene{display:flex;flex-direction:column;align-items:center;padding:4px 0 90px}
+.scene{overflow-x:clip;width:100%;display:flex;flex-direction:column;align-items:center;padding:4px 0 90px}
 .scene .q-controls{margin-bottom:18px}
-.stage{display:none;position:relative;z-index:4;width:min(320px,78vw);aspect-ratio:3/4}
+.stage{display:none;position:relative;z-index:4;width:min(320px,78vw)}
 .scene.on .stage{display:block}
 .hint{color:var(--muted);text-align:center;margin:0 0 30px;max-width:26em}.hint:empty{display:none}
-.card,.ghost{position:absolute;inset:0;border:2.5px solid var(--navy);border-radius:24px}
+.card,.ghost{border:2.5px solid var(--navy);border-radius:24px}
+.ghost{position:absolute;inset:0}
+.card{position:relative;min-height:230px}
 .ghost{background:var(--c);transform:translate(var(--gx),var(--gy)) rotate(var(--gr))}
 .card{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:22px 24px;color:var(--navy);transform:rotate(var(--tilt,0deg));box-shadow:-7px 11px 0 rgba(25,18,101,.13);overflow:hidden}
 .card p{font-family:var(--head);font-weight:700;line-height:1.08;letter-spacing:-.035em;margin:0}
 .tagn{font:500 .85rem var(--body);border:1.5px solid var(--navy);border-radius:99px;padding:3px 12px;background:rgba(255,255,255,.45)}
 .fan{position:relative;z-index:3;width:min(330px,80vw);height:190px;margin-top:20px;border:0;background:none;padding:0;cursor:pointer}
-.fan i{position:absolute;left:50%;bottom:-48px;width:176px;height:228px;margin-left:-88px;background:var(--c);border:2.5px solid var(--navy);border-radius:22px;transform-origin:50% 100%;transform:translateX(var(--x)) rotate(var(--r));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.fan i{position:absolute;left:50%;bottom:-48px;width:160px;height:210px;margin-left:-80px;background:var(--c);border:2.5px solid var(--navy);border-radius:22px;transform-origin:50% 100%;transform:translateX(var(--x)) rotate(var(--r));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .fan:hover i,.fan:focus-visible i{transform:translateX(calc(var(--x)*1.18)) rotate(calc(var(--r)*1.2))}
 .fan i b{display:block;margin:20px 0 0 18px;font:700 1.7rem var(--head);letter-spacing:-.03em;color:var(--navy)}
 .scene.on .fan{margin-top:-80px}
@@ -51,7 +53,6 @@
       <div class="q-controls">
         <input type="number" id="q-number" class="q-input" min="1" placeholder="#">
         <button id="q-pull" class="q-btn">PULL</button>
-        <button id="q-random" class="q-btn random-btn">RANDOM</button>
       </div>
 
       <p class="hint" id="hint"></p>
@@ -59,11 +60,11 @@
       <div class="stage" id="stage" aria-live="polite"></div>
 
       <button class="fan" id="fan" aria-label="Draw a random card">
-        <i style="--c:#F2A2C4;--r:21deg;--x:70px"></i>
-        <i style="--c:#7CC9D3;--r:14deg;--x:50px"></i>
-        <i style="--c:#EE8B4B;--r:8deg;--x:30px"></i>
-        <i style="--c:#8CC65A;--r:2deg;--x:10px"></i>
-        <i style="--c:#62A5EE;--r:-6deg;--x:-30px"><b>Draw</b></i>
+        <i style="--c:#F2A2C4;--r:16deg;--x:44px"></i>
+        <i style="--c:#7CC9D3;--r:11deg;--x:32px"></i>
+        <i style="--c:#EE8B4B;--r:6deg;--x:20px"></i>
+        <i style="--c:#8CC65A;--r:1deg;--x:8px"></i>
+        <i style="--c:#62A5EE;--r:-5deg;--x:-24px"><b>Draw</b></i>
       </button>
       <div class="count"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg><span id="count"></span></div>
     </div>
@@ -80,7 +81,7 @@
     let hist = [], last = -1;
 
     document.getElementById('page-title').textContent = N + ' Questions';
-    document.getElementById('set-intro').textContent = 'A deck of ' + N + ' questions for getting past the usual small talk. Pull a number, tap the deck, or let the machine decide whenever the conversation hits a dead end.';
+    document.getElementById('set-intro').textContent = 'A deck of ' + N + ' questions for getting past the usual small talk. Pull a number, or tap the deck to draw at random whenever the conversation hits a dead end.';
     document.getElementById('count').textContent = N + ' cards';
     numInput.max = N;
     numInput.placeholder = '# 1-' + N;
@@ -130,9 +131,8 @@
 
     document.getElementById('q-pull').addEventListener('click', pull);
     numInput.addEventListener('keydown', e => { if (e.key === 'Enter') pull(); });
-    document.getElementById('q-random').addEventListener('click', draw);
     document.getElementById('fan').addEventListener('click', draw);
-    say('Tap the deck, pick a number, or hit random.');
+    say('Tap the deck, or pick a number.');
   </script>
 
 <script src="/site.js?v=4"></script>
